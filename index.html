@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acordex em breve</title>
+<meta name="claude:search" content="Página de lançamento do jogo Acordex, uma aventura em pixel art em que o jogador toca acordes num teclado para salvar um reino de ilhas flutuantes. Tem um mini-jogo de demonstração em que você toca notas num piano para derrotar inimigos, o trailer, a história, os modos de jogo, os bosses, um Grimório para folhear com as plantas e criaturas, com um grande aviso de Em breve, uma meta de apoio com barra de progresso e Pix, e um cadastro de e-mail para novidades. Parecida com a página de pré-lançamento de um jogo indie.">
+<style>
+@font-face{font-family:Pix;src:url(a/BoldPixels.ttf) format("truetype");font-display:swap}
+:root{color-scheme:dark;--sky1:#3a6fd8;--sky2:#9cc8ff;--night:#170c2b;--night2:#241240;--gold:#ffc53a;--gold2:#ff8a1e;--ink:#f6f1ff;--mute:#c9bde6;--corr:#b46bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.pix{font-family:Pix,monospace;font-weight:400;letter-spacing:.02em;line-height:1.05}
+h2{font-size:clamp(32px,5vw,50px);margin:0 0 .4em;color:var(--gold);text-shadow:0 4px 0 #6b2a00}
+img{max-width:100%}
+a{color:var(--gold)}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.spr{display:inline-block;width:calc(var(--w)*var(--s,1)*1px);height:calc(var(--h)*var(--s,1)*1px);background:var(--img) 0 0/calc(var(--w)*var(--n)*var(--s,1)*1px) 100% no-repeat;image-rendering:pixelated;animation:play var(--d,1s) steps(var(--n)) infinite}
+@keyframes play{to{background-position-x:calc(var(--w)*var(--n)*var(--s,1)*-1px)}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;font:18px Pix,monospace;color:#2a1200;background:var(--gold);border:0;box-shadow:0 5px 0 #a3480a,inset 0 -4px 0 var(--gold2);text-decoration:none;cursor:pointer}
+.btn.alt{background:#fff;color:var(--night);box-shadow:0 5px 0 #6a5aa8,inset 0 -4px 0 #d9d0ff}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a3480a}
+.btn:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:rgba(23,12,43,.86);backdrop-filter:blur(6px);border-bottom:3px solid #000}
+nav img{height:34px;image-rendering:auto}
+nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav .links a{font:16px Pix,monospace;color:var(--ink);text-decoration:none}
+nav .links a:hover{color:var(--gold)}
+@media(max-width:640px){nav .links a:not(.keep){display:none}}
+</style>
+<nav>
+  <a href="#topo" aria-label="Acordex, início"><img src="a/logo.png" alt="Acordex"></a>
+  <div class="links"><a href="#trailer">Trailer</a><a href="#historia">História</a><a href="#modos">Modos</a><a href="#bosses">Bosses</a><a href="#avise">Novidades</a><a href="#comunidade">Comunidade</a><a class="keep" href="#apoie" style="color:var(--gold)">Apoiar</a></div>
+</nav>
+
+<style>
+.hero{position:relative;min-height:min(92svh,900px);overflow:hidden;background:linear-gradient(#2f5fd0 0%,#5f97ee 45%,#b9d8ff 78%,#e9ddff 100%);display:grid;place-items:center;text-align:center;padding:40px 16px 0}
+.hero .sun{position:absolute;right:12%;top:8%;width:340px;height:340px;border-radius:50%;background:radial-gradient(#fff8d0 0 18%,rgba(255,236,170,.5) 30%,transparent 65%)}
+.cloud{position:absolute;image-rendering:pixelated;animation:drift linear infinite;opacity:.95}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.isle{position:relative;z-index:2;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.hero .portal{position:absolute;left:1%;top:3%;z-index:1;opacity:.9;filter:drop-shadow(0 0 30px #9b4dff)}
+.hero .copy{position:relative;z-index:3;display:grid;justify-items:center;gap:14px}
+.heroin{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:20px;max-width:1240px;width:100%;padding-bottom:60px}
+.heroin .isle{--s:1.3;justify-self:center}
+@media(max-width:900px){.heroin{grid-template-columns:minmax(0,1fr)}.heroin .isle{--s:.72}}
+.hero .logo{width:min(620px,86vw);filter:drop-shadow(0 6px 0 #3a1200) drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.soon{font:clamp(48px,11vw,120px)/1 Pix,monospace;color:#fff;text-shadow:0 6px 0 #5b2bb0,0 12px 0 #2b1060,0 0 40px rgba(180,107,255,.8);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{text-shadow:0 6px 0 #5b2bb0,0 12px 0 #2b1060,0 0 70px rgba(255,197,58,.9)}}
+.tag{font:clamp(20px,3vw,28px) Pix,monospace;color:#2a1200;background:var(--gold);padding:6px 16px;box-shadow:0 4px 0 #a3480a}
+.hero p{max-width:560px;margin:4px auto 6px;font-weight:700;color:#1d1240;font-size:18px}
+.hero .ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.seafog{position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,#f3ecff 70%);z-index:1}
+.hero .birds{position:absolute;inset:0;z-index:1;pointer-events:none}
+.bird{position:absolute;animation:fly linear infinite}
+@keyframes fly{from{transform:translateX(-10vw)}to{transform:translateX(110vw)}}
+</style>
+<header class="hero" id="topo">
+  <div class="sun"></div>
+  <img class="cloud" src="a/cloud2.png" alt="" style="top:12%;width:340px;animation-duration:60s;animation-delay:-20s">
+  <img class="cloud" src="a/cloud0.png" alt="" style="top:30%;width:240px;animation-duration:48s;animation-delay:-5s">
+  <img class="cloud" src="a/cloud1.png" alt="" style="top:58%;width:200px;animation-duration:40s;animation-delay:-30s">
+  <img class="cloud" src="a/cloud2.png" alt="" style="top:70%;width:420px;animation-duration:70s;animation-delay:-45s;z-index:3">
+  <div class="birds">
+    <i class="bird spr" style="top:22%;--img:url(a/notebird.png);--w:12;--h:10;--n:3;--s:4;--d:.4s;animation:play .4s steps(3) infinite,fly 18s linear infinite"></i>
+    <i class="bird spr" style="top:36%;--img:url(a/notebird.png);--w:12;--h:10;--n:3;--s:3;--d:.4s;animation:play .4s steps(3) infinite,fly 24s linear -8s infinite"></i>
+  </div>
+  <i class="portal spr" title="O Portal da Corrupção" style="--img:url(a/portal.png);--w:420;--h:330;--n:12;--s:.42;--d:1s"></i>
+  <div class="heroin">
+    <i class="isle spr" role="img" aria-label="Ilha flutuante com o castelo-escola de Acordex" style="--img:url(a/island.png);--w:207;--h:370;--n:6;--d:.8s"></i>
+    <div class="copy">
+      <img class="logo" src="a/logo.png" alt="Acordex">
+      <div class="soon">EM BREVE</div>
+      <div class="tag">Jogue com o seu piano</div>
+      <p>Uma aventura em pixel art onde cada acorde que você toca no teclado vira um golpe contra a corrupção.</p>
+      <div class="ctas"><a class="btn" href="#trailer">▶ Jogar a prévia</a><a class="btn alt" href="#apoie">Apoiar o projeto</a></div>
+    </div>
+  </div>
+  <div class="seafog"></div>
+</header>
+
+<style>
+#trailer{background:linear-gradient(#f3ecff 0,#cbb6ff 6%,var(--night2) 30%,var(--night) 100%)}
+#trailer .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+#trailer video{width:100%;max-width:460px;aspect-ratio:4/5;display:block;margin:auto;border:4px solid #000;box-shadow:0 0 0 4px var(--gold),0 20px 60px rgba(120,40,220,.5);background:#000}
+#trailer p{color:var(--mute);max-width:52ch}
+.game{position:relative;max-width:560px;border:4px solid #000;box-shadow:0 0 0 4px var(--gold),0 20px 60px rgba(120,40,220,.45);background:#1a0f2e}
+.game canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:manipulation}
+.game .over{position:absolute;inset:0 0 auto 0;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:14px;background:rgba(15,6,30,.72);text-align:center;padding:20px}
+.game .over[hidden]{display:none}
+.game .over b{font:clamp(26px,4vw,38px) Pix,monospace;color:#fff;text-shadow:0 4px 0 #5b2bb0}
+.game .over span{color:var(--mute);max-width:36ch}
+.piano{position:relative;display:flex;height:150px;background:#000;padding:6px 6px 8px;gap:4px;user-select:none}
+.piano button{flex:1;position:relative;border:3px solid #000;background:#fff;box-shadow:inset 0 -12px 0 #d7d0ea;font:15px Pix,monospace;color:#2a1240;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:16px;cursor:pointer;min-width:0}
+.piano button small{font:12px Nunito,sans-serif;color:#7a6aa0}
+.piano button.on{background:var(--gold);box-shadow:inset 0 -12px 0 var(--gold2)}
+.piano button.bad{background:#ff7aa0}
+.piano .blk{position:absolute;top:6px;width:9%;height:58%;background:#1a1030;border:3px solid #000;box-shadow:inset 0 -8px 0 #3a2a60;z-index:2;padding:0}
+.piano .blk.on{background:#6a3ad0}
+.piano button:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
+.hint{font-size:14px;color:var(--mute);margin-top:10px}
+@media(max-width:900px){#trailer .wrap{grid-template-columns:minmax(0,1fr)}.piano button small{display:none}}
+</style>
+<section class="band" id="trailer">
+  <div class="wrap">
+    <div>
+      <h2>Experimente</h2>
+      <p>As Cifrits estão chegando! Cada uma carrega uma nota. Toque a nota certa no piano e o seu golpe acerta em cheio.</p>
+      <div class="game" id="game">
+        <canvas id="cv" width="520" height="520" aria-label="Mini-jogo: toque a nota de cada inimigo para derrotá-lo"></canvas>
+        <div class="over" id="over"><b id="ovt">Prévia do Acordex</b><span id="ovs">Toque a nota de cada inimigo antes que ele chegue até você.</span><button class="btn" id="go">▶ Jogar</button></div>
+        <div class="piano" id="piano"></div>
+      </div>
+      <p class="hint" id="hint">Use o mouse, o toque na tela ou o teclado do computador (A S D F G H J = Dó Ré Mi Fá Sol Lá Si).</p>
+    </div>
+    <div>
+      <h2>O trailer</h2>
+      <p>Um reino nascido da música, um vilão sem rosto e um professor que precisa de você.</p>
+      <video id="vid" src="a/trailer.mp4" poster="a/poster.jpg" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+</section>
+
+<style>
+#historia .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.card{background:var(--night2);border:4px solid #000;box-shadow:0 0 0 3px #4a2d80,0 10px 0 #0b0616;padding:0 0 18px;overflow:hidden}
+.card .pic{height:230px;display:grid;place-items:center;overflow:hidden;background:#0b0616}
+.card .pic img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.card h3{font-size:24px;margin:16px 18px 6px;color:#fff}
+.card p{margin:0 18px;color:var(--mute);font-size:16px}
+.pic.sky{background:linear-gradient(#5f97ee,#d6e7ff)}
+.pic.dark{background:radial-gradient(#3b0e3a,#06020c 70%)}
+.pic.lamp{background:radial-gradient(circle at 50% 70%,#7a4b1a,#1b0f2e 65%)}
+@media(max-width:860px){#historia .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="historia">
+  <div class="wrap">
+    <h2>A história</h2>
+    <p style="color:var(--mute);max-width:62ch">No Reino de Acordex, um mundo de ilhas flutuantes, tudo nasceu da música: as plantas cantam, os peixes nadam em escalas e os pássaros são notas. Até que algo acordou nas sombras.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="pic sky"><i class="spr" role="img" aria-label="Ilha flutuante com castelo" style="--img:url(a/island.png);--w:207;--h:370;--n:6;--s:.6;--d:.8s"></i></div>
+        <h3>O reino</h3>
+        <p>Ilhas no céu, jardins musicais, Chofrogs cantando no lago. Um lugar onde tudo vivia em harmonia.</p>
+      </article>
+      <article class="card">
+        <div class="pic dark"><img src="a/eyes.jpg" alt="Dois olhos de vilão brilhando no escuro"></div>
+        <h3>A corrupção</h3>
+        <p>Um vilão sem rosto abriu o Portal da Corrupção. A dissonância se espalha e o reino perde a sua cor.</p>
+      </article>
+      <article class="card">
+        <div class="pic lamp"><i class="spr" role="img" aria-label="Professor Colcheia, uma nota musical de óculos" style="--img:url(a/proftalk.png);--w:40;--h:52;--n:2;--s:4;--d:.6s"></i></div>
+        <h3>Professor Colcheia</h3>
+        <p>“Sou o Professor Colcheia. Juntos, vamos trazer a música de volta ao reino!” O mentor que te ensina cada escala e cada acorde.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+#comojoga{background:var(--gold);color:#2a1200}
+#comojoga h2{color:#2a1200;text-shadow:0 4px 0 #fff3c4}
+#comojoga ol{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#comojoga li{background:#fff7dd;border:4px solid #2a1200;box-shadow:0 8px 0 #a3480a;padding:20px;display:grid;gap:8px;align-content:start}
+#comojoga li b{font:26px Pix,monospace}
+#comojoga li span{font-weight:700}
+#comojoga .who{display:flex;gap:14px;align-items:end;justify-content:center;margin-top:30px}
+@media(max-width:760px){#comojoga ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="comojoga">
+  <div class="wrap">
+    <h2>Piano + jogo</h2>
+    <p style="font-weight:700;max-width:60ch">Você não aperta botões: você toca. O Acordex reconhece notas e acordes de verdade e transforma música em ação.</p>
+    <ol>
+      <li><b>Conecte</b><span>Ligue um teclado MIDI no computador, ou jogue com o piano virtual na tela.</span></li>
+      <li><b>Toque</b><span>Cada inimigo pede um acorde. Toque certo e o seu golpe acerta; desafine e ele chega perto.</span></li>
+      <li><b>Aprenda</b><span>Escalas, campos harmônicos, sétimas, nonas: o Grimório guarda tudo o que você conquistar.</span></li>
+    </ol>
+    <div class="who" aria-hidden="true">
+      <i class="spr" style="--img:url(a/playeratk.png);--w:144;--h:144;--n:9;--s:1;--d:.6s"></i>
+      <i class="spr" style="--img:url(a/cifrit.png);--w:144;--h:144;--n:8;--s:.9;--d:.7s;transform:scaleX(-1)"></i>
+      <i class="spr" style="--img:url(a/dimibat.png);--w:144;--h:144;--n:8;--s:.9;--d:.6s"></i>
+    </div>
+  </div>
+</section>
+
+<style>
+#modos .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+#modos .card .pic{height:360px}
+.badge{display:inline-block;margin:14px 18px 0;padding:3px 10px;font:14px Pix,monospace;background:var(--corr);color:#140626}
+@media(max-width:860px){#modos .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="modos">
+  <div class="wrap">
+    <h2>Modos de jogo</h2>
+    <div class="grid">
+      <article class="card"><div class="pic"><img src="a/shot_campanha.jpg" alt="Mapa da campanha com os estágios nas ilhas"></div>
+        <h3>Campanha</h3><p>Uma jornada fase a fase pelo reino: plataforma, diálogos com o Professor, bosses e cada ilha purificada voltando a florir.</p></article>
+      <article class="card"><div class="pic"><img src="a/shot_wave.jpg" alt="Modo Wave com inimigos vindo de todos os lados"></div>
+        <h3>Modo Wave</h3><p>Colapso total. Ondas sem fim de inimigos que levam suas habilidades ao limite.</p></article>
+      <article class="card"><div class="pic"><img src="a/shot_multi.jpg" alt="Tela dividida com dois jogadores"></div>
+        <span class="badge">Em desenvolvimento</span>
+        <h3>Multiplayer</h3><p>Jogue com um amigo em tela dividida: cooperação e duelo, cada um no seu teclado.</p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+#bosses{background:radial-gradient(ellipse at 50% 0,#3a1366,var(--night) 60%)}
+#bosses .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.boss{background:#12081f;border:4px solid #000;box-shadow:0 0 0 3px #5a2a99;display:grid;justify-items:center;padding:18px 10px 14px;gap:8px}
+.boss .stage{height:150px;display:grid;place-items:end center}
+.boss b{font:22px Pix,monospace;color:var(--gold)}
+.boss small{color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:760px){#bosses .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.boss.q .stage img{animation:glow 2.4s ease-in-out infinite;filter:drop-shadow(0 0 10px #9b4dff)}
+@keyframes glow{50%{filter:drop-shadow(0 0 22px #ff4fd8)}}
+</style>
+<section class="band" id="bosses">
+  <div class="wrap">
+    <h2>Os bosses</h2>
+    <p style="color:var(--mute);max-width:60ch">Cada guardião corrompido tem a sua própria regra musical. Para vencer, não basta tocar rápido: é preciso tocar certo.</p>
+    <div class="grid">
+      <div class="boss"><div class="stage"><i class="spr" style="--img:url(a/semibrutus.png);--w:144;--h:144;--n:12;--d:1.2s"></i></div><b>Semibrutus</b><small>Gira ao seu redor e invoca Cifrits</small></div>
+      <div class="boss"><div class="stage"><i class="spr" style="--img:url(a/tunal.png);--w:144;--h:144;--n:12;--d:1.2s"></i></div><b>Tunal</b><small>Segure o acorde até o fim</small></div>
+      <div class="boss"><div class="stage"><i class="spr" style="--img:url(a/tritonus.png);--w:112;--h:112;--n:6;--s:1.2;--d:.6s"></i></div><b>Tritonus</b><small>Só acordes diminutos, com o tempo contado</small></div>
+      <div class="boss"><div class="stage"><i class="spr" style="--img:url(a/sustenox.png);--w:128;--h:128;--n:8;--s:1.1;--d:.8s"></i></div><b>Sustenox</b><small>O sinal de #</small></div>
+      <div class="boss"><div class="stage"><i class="spr" style="--img:url(a/arpeon.png);--w:128;--h:128;--n:8;--s:1.1;--d:.8s"></i></div><b>Arpeon</b><small>Três acordes, na ordem certa</small></div>
+      <div class="boss"><div class="stage"><i class="spr" style="--img:url(a/susperion.png);--w:144;--h:144;--n:8;--d:.8s"></i></div><b>Susperion</b><small>Só acordes suspensos</small></div>
+      <div class="boss"><div class="stage"><i class="spr" style="--img:url(a/cronion.png);--w:144;--h:144;--n:8;--d:.8s"></i></div><b>Cronion</b><small>Toque na batida</small></div>
+      <div class="boss q"><div class="stage"><img src="a/mystery.png" alt="Silhueta de um boss misterioso" style="height:150px;image-rendering:pixelated"></div><b>???</b><small>Algo maior espera no fim da jornada</small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#fauna{position:relative;background:linear-gradient(#5f97ee 0,#b9d8ff 55%,#7ccc6a 55%,#4f9e52 90%,#6b4a2e 90%,#4a3220 100%);overflow:hidden}
+#fauna h2{color:#fff;text-shadow:0 4px 0 #1d3f8a}
+#fauna .lead{color:#10224d;font-weight:700;max-width:60ch}
+.grim{--pw:min(420px,43vw);position:relative;margin:34px auto 0;width:calc(var(--pw)*2 + 40px);height:calc(var(--pw)*1.08 + 40px);perspective:2400px;touch-action:pan-y;user-select:none}
+.leather{position:absolute;inset:0;border-radius:14px;background:linear-gradient(90deg,#3a1666,#5a2596 48%,#2a0f4a 50%,#5a2596 52%,#3a1666);box-shadow:0 0 0 4px #000,14px 18px 0 rgba(0,0,0,.35),inset 0 0 0 6px #2a0f4a;opacity:0;transition:opacity .3s .55s}
+.leather::before,.leather::after{content:"";position:absolute;width:34px;height:34px;background:var(--gold);box-shadow:inset -4px -4px 0 var(--gold2)}
+.leather::before{left:-4px;top:-4px;clip-path:polygon(0 0,100% 0,0 100%)}
+.leather::after{right:-4px;bottom:-4px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.grim.open .leather{opacity:1}
+.cover{position:absolute;left:calc(50% - 0px);top:0;width:calc(50% );height:100%;border:0;padding:0;cursor:pointer;border-radius:4px 14px 14px 4px;background:linear-gradient(90deg,#2a0f4a 0 8%,#4b1f80 8% 100%);box-shadow:0 0 0 4px #000,inset 0 0 0 12px #3a1866,inset 0 0 0 16px var(--gold),inset 0 0 0 20px #3a1866;display:grid;place-items:center;align-content:center;gap:14px;color:var(--gold);backface-visibility:hidden;transform-origin:left center;transition:transform 1s cubic-bezier(.6,.05,.3,1),opacity .15s;z-index:5}
+.cover::after{content:"";position:absolute;right:-14px;top:10px;bottom:10px;width:12px;background:repeating-linear-gradient(90deg,#f4e3b9 0 2px,#cdb27a 2px 3px);border:3px solid #000;border-left:0;border-radius:0 6px 6px 0}
+.grim:not(.open) .cover{left:25%}
+.cover:focus-visible{outline:4px solid #fff;outline-offset:6px}
+.cover img{width:30%;image-rendering:pixelated;filter:drop-shadow(0 0 14px #ffd46a)}
+.cover b{font:clamp(24px,3.6vw,40px) Pix,monospace;text-shadow:0 4px 0 #2a0f00}
+.cover span{font:15px Pix,monospace;color:#e9dcff;animation:pulse2 1.6s ease-in-out infinite}
+@keyframes pulse2{50%{opacity:.4}}
+.grim.open .cover{transform:rotateY(-180deg);opacity:0;pointer-events:none;transition:transform 1s cubic-bezier(.6,.05,.3,1),opacity .1s .9s}
+.book{position:absolute;inset:20px;display:flex;opacity:0;transition:opacity .35s .5s}
+.grim.open .book{opacity:1}
+.grim:not(.open) .book{transition:opacity .15s}
+.page{position:relative;flex:1;background:#f4e3b9;padding:clamp(14px,2.2vw,26px);display:grid;align-content:start;gap:10px;color:#3a2410;overflow:hidden}
+.page.l{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#f4e3b9 75%,#dcc28a);box-shadow:-3px 3px 0 #e6d09c,-6px 6px 0 #d2b77e,-9px 8px 0 #bfa26a,0 0 0 3px #000}
+.page.r{border-radius:0 6px 6px 0;background:linear-gradient(90deg,#d6bb80,#f4e3b9 25%);box-shadow:3px 3px 0 #e6d09c,6px 6px 0 #d2b77e,9px 8px 0 #bfa26a,0 0 0 3px #000}
+.page.l::after,.page.r::after{content:"";position:absolute;top:0;bottom:0;width:18px;background:linear-gradient(90deg,rgba(90,55,15,.35),transparent)}
+.page.l::after{right:0;transform:scaleX(-1)}.page.r::after{left:0}
+.page .stage{height:calc(var(--pw)*.62);display:grid;place-items:center;background:radial-gradient(#fff6dc,#ead09a 75%);border:3px solid #6b4a1e;box-shadow:inset 0 0 0 4px #f4e3b9}
+.page .cat{font:14px Pix,monospace;color:#8a5a12}
+.page h3{font-size:clamp(22px,3vw,30px);margin:0;color:#2a1608}
+.page p{margin:0;font-size:15px;line-height:1.5}
+.page .num{position:absolute;bottom:10px;font:13px Pix,monospace;color:#8a6a3a}
+.page.l .num{left:18px}.page.r .num{right:18px}
+.page .tags{display:flex;gap:6px;flex-wrap:wrap}
+.stamp{justify-self:end;margin-top:6px;font:15px Pix,monospace;color:#a3261a;border:3px solid #a3261a;padding:4px 10px;transform:rotate(-8deg);opacity:.85}
+.page .tags i{font:12px Pix,monospace;font-style:normal;background:#3a2410;color:#f4e3b9;padding:2px 8px}
+.locked{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.locked i{aspect-ratio:1;background:#e2c68e;border:3px dashed #8a6a3a;display:grid;place-items:center;font:28px Pix,monospace;font-style:normal;color:#8a6a3a}
+.turn{position:absolute;top:20px;bottom:20px;width:calc(50% - 20px);transform-style:preserve-3d;pointer-events:none;z-index:4}
+.turn .face,.turn .back{position:absolute;inset:0;backface-visibility:hidden}
+.turn .back{transform:rotateY(180deg);background:linear-gradient(90deg,#f4e3b9 75%,#dcc28a)}
+.turn.next{left:50%;transform-origin:left center;animation:tn .6s ease-in-out forwards}
+.turn.prev{left:20px;transform-origin:right center;animation:tp .6s ease-in-out forwards}
+@keyframes tn{to{transform:rotateY(-180deg)}}
+@keyframes tp{to{transform:rotateY(180deg)}}
+.gnav{display:flex;justify-content:center;align-items:center;gap:16px;margin:26px 0 0;padding-bottom:clamp(30px,5vw,60px)}
+.gnav button{min-width:52px}
+.gnav button:disabled{opacity:.45;cursor:default}
+.gnav span{font:16px Pix,monospace;color:#fff;text-shadow:0 2px 0 #1d3f8a;min-width:120px;text-align:center}
+.tabs{position:absolute;right:-30px;top:40px;display:grid;gap:8px;z-index:6}
+.tabs button{font:13px Pix,monospace;writing-mode:vertical-rl;padding:12px 6px;border:3px solid #000;cursor:pointer;color:#fff}
+.tabs .tv{background:#3f8f4d}.tabs .tf{background:#c2410c}
+.grim:not(.open) .tabs{display:none}
+@media(max-width:720px){.grim{--pw:calc((100vw - 64px)/2);width:calc(var(--pw)*2 + 20px);height:calc(var(--pw)*1.6 + 20px);margin-top:54px}.book{inset:10px}.turn{top:10px;bottom:10px;width:calc(50% - 10px)}.turn.prev{left:10px}.page{padding:10px;gap:6px}.page .stage{height:calc(var(--pw)*.8)}.page h3{font-size:15px}.page p{font-size:11.5px;line-height:1.35}.page .cat{font-size:10px}.page .tags i{font-size:9px;padding:1px 5px}.stamp{font-size:10px;padding:2px 6px;border-width:2px}.page .num{font-size:10px;bottom:6px}.locked{gap:5px}.locked i{font-size:16px}.tabs{right:auto;left:0;top:-44px;display:flex}.tabs button{writing-mode:horizontal-tb;padding:6px 10px}.cover b{font-size:18px}.cover span{font-size:11px}}
+</style>
+<section class="band" id="fauna">
+  <div class="wrap">
+    <h2>Um mundo vivo</h2>
+    <p class="lead">Cada planta e cada criatura que você encontra vai parar no Grimório. Abra e folheie.</p>
+    <div class="grim" id="grim">
+      <div class="leather"></div>
+      <button class="cover" id="cover" type="button" aria-label="Abrir o Grimório"><img src="a/clef.png" alt=""><b>GRIMÓRIO</b><span>Toque para abrir</span></button>
+      <div class="tabs"><button class="tv" type="button" data-go="0">Vegetação</button><button class="tf" type="button" data-go="6">Fauna</button></div>
+      <div class="book" id="book">
+        <div class="page l" id="pl"></div>
+        <div class="page r" id="pr"></div>
+      </div>
+    </div>
+    <div class="gnav" id="gnav"><button class="btn alt" id="gprev" type="button" aria-label="Página anterior">◀</button><span id="gpos">Capa</span><button class="btn" id="gnext" type="button" aria-label="Próxima página">▶</button></div>
+  </div>
+</section>
+
+<style>
+#apoie{background:var(--night)}
+#apoie .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
+.meta-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.meta-num b{font:clamp(40px,6vw,64px)/1 Pix,monospace;color:var(--gold);text-shadow:0 5px 0 #6b2a00}
+.meta-num span{font:20px Pix,monospace;color:var(--mute)}
+.bar{position:relative;height:44px;margin:18px 0 8px;background:#0b0616;border:4px solid #000;box-shadow:0 0 0 3px #5a2a99}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,#ffd968 18px 24px);box-shadow:inset 0 -8px 0 var(--gold2);transition:width 1.2s}
+.bar em{position:absolute;inset:0;display:grid;place-items:center;font:18px Pix,monospace;font-style:normal;color:#fff;text-shadow:0 2px 0 #000}
+.ticks{display:flex;justify-content:space-between;font:14px Pix,monospace;color:#8f80b8}
+.note{font-size:14px;color:#8f80b8;margin-top:10px}
+.pix{background:#fff;color:#1a1030;border:4px solid #000;box-shadow:0 0 0 4px var(--gold),0 12px 0 #0b0616;padding:20px;display:grid;justify-items:center;gap:12px;text-align:center}
+.pix h3{font-size:26px;margin:0;color:#1a1030}
+.pix #qr{width:220px;height:220px;display:grid;place-items:center;image-rendering:pixelated}
+.pix #qr svg,.pix #qr img{width:100%;height:100%}
+.pix textarea{width:100%;height:76px;font:13px/1.35 ui-monospace,monospace;resize:none;border:2px solid #1a1030;padding:8px;color:#1a1030;background:#f4f0ff}
+.pix small{color:#4a3a70}
+@media(max-width:860px){#apoie .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="apoie">
+  <div class="wrap">
+    <h2>Apoie o Acordex</h2>
+    <p style="color:var(--mute);max-width:62ch">O Acordex é feito por um desenvolvedor independente. Cada apoio ajuda a terminar o jogo e trazer o reino de volta mais rápido.</p>
+    <div class="grid">
+      <div>
+        <div class="meta-num"><b id="raised">R$ 0</b><span>de R$ 10.000</span></div>
+        <div class="bar" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="10000" id="bar"><i id="fill"></i><em id="pct">0%</em></div>
+        <div class="ticks"><span>R$ 0</span><span>R$ 5.000</span><span>R$ 10.000</span></div>
+        <p class="note">Valor atualizado manualmente pelo desenvolvedor.</p>
+      </div>
+      <div class="pix">
+        <h3>Apoie via Pix</h3>
+        <div id="qr" role="img" aria-label="QR Code do Pix"></div>
+        <textarea id="pixcode" readonly aria-label="Pix copia e cola">00020126470014BR.GOV.BCB.PIX0125eric_cipriano@outlook.com5204000053039865802BR5920Eric Josiel Cipriano6009SAO PAULO621405102whaar9s5j6304F18E</textarea>
+        <button class="btn" id="copy" type="button">Copiar código Pix</button>
+        <small>Recebedor: Eric Josiel Cipriano. Você escolhe o valor no app do banco.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#avise{background:linear-gradient(var(--night2),#3a1366)}
+#avise .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#avise form{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#avise input{flex:1 1 240px;min-height:52px;font:16px Nunito,sans-serif;padding:10px 14px;border:4px solid #000;background:#fff;color:#1a1030}
+#avise input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#msg{min-height:1.6em;margin-top:10px;color:var(--gold);font-weight:700}
+.social{display:grid;gap:14px}
+.social a{display:flex;align-items:center;gap:14px;padding:14px 18px;border:4px solid #000;text-decoration:none;color:#fff;font:20px Pix,monospace;box-shadow:0 6px 0 #0b0616}
+.social a svg{width:34px;height:34px;flex:none}
+.social .ig{background:linear-gradient(90deg,#8a3ab9,#e1306c 60%,#f5a623)}
+.social .yt{background:#e62117}
+.social small{display:block;font:14px Nunito,sans-serif;opacity:.9}
+@media(max-width:860px){#avise .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="avise">
+  <div class="wrap">
+    <div>
+      <h2>Fique por dentro</h2>
+      <p style="color:var(--mute);max-width:52ch">Deixe o seu e-mail e seja um dos primeiros a saber quando o Acordex for lançado.</p>
+      <form id="mail" novalidate>
+        <input id="email" type="email" required placeholder="seu@email.com" autocomplete="email" aria-label="Seu e-mail">
+        <button class="btn" type="submit">Me avise!</button>
+      </form>
+      <p id="msg" role="status"></p>
+    </div>
+    <div class="social">
+      <a class="ig" href="https://www.instagram.com/_eric_cipriano_"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/></svg><span>Instagram<small>@_eric_cipriano_</small></span></a>
+      <a class="yt" href="https://youtube.com/@eric_cipriano"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#fff"/><path d="M10 9l5 3-5 3z" fill="#e62117"/></svg><span>YouTube<small>@eric_cipriano</small></span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:#0b0616;border-top:4px solid #000;text-align:center;padding:48px 16px 40px;display:grid;justify-items:center;gap:14px}
+footer img{width:min(320px,70vw)}
+footer .soon2{font:clamp(32px,6vw,56px) Pix,monospace;color:#fff;text-shadow:0 5px 0 #5b2bb0}
+footer small{color:#8f80b8;font-size:14px}
+</style>
+<style>
+#comunidade{background:#1f0f38}
+#comunidade .lead{color:#d9ccf5;max-width:62ch}
+.cbox{margin-top:26px;background:#2b1650;border:4px solid #000;box-shadow:8px 8px 0 rgba(0,0,0,.35);padding:clamp(16px,3vw,28px)}
+.cbox .ctop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.cbox .ctop img{width:54px;image-rendering:pixelated}
+.cbox .ctop b{font:18px Pix,monospace;color:var(--gold)}
+.cbox .ctop span{color:#cbb8f0;font-size:14px}
+.cempty{border:3px dashed #6b4aa8;padding:26px 18px;text-align:center;color:#d9ccf5;display:grid;gap:10px;justify-items:center}
+.cempty .spr{margin-bottom:4px}
+.cempty strong{font:16px Pix,monospace;color:#fff}
+#disqus_thread{color-scheme:dark}
+</style>
+<section class="band" id="comunidade">
+  <div class="wrap">
+    <h2>Comunidade</h2>
+    <p class="lead">Conta o que você achou do Acordex, que música quer ver no jogo ou qual criatura é a sua favorita. Entre com a sua conta e comente.</p>
+    <div class="cbox">
+      <div class="ctop"><img src="a/clef.png" alt="" style="width:28px"><div><b>Mural dos pianistas</b><br><span>Seja gentil: aqui tem gente de todas as idades aprendendo música.</span></div></div>
+      <div id="disqus_thread"></div>
+      <div class="cempty" id="cempty"><i class="spr" style="--img:url(a/chofrog.png);--w:34;--h:34;--n:2;--s:3;--d:.9s" role="img" aria-label="Chofrog"></i><strong>Os comentários abrem quando o site estiver no ar</strong><span>Enquanto isso, comente nos vídeos do Acordex no Instagram e no YouTube.</span></div>
+    </div>
+  </div>
+</section>
+<script>
+{
+// Comentários da comunidade (Disqus: login com Google, Facebook, X ou e-mail).
+// Para ativar: crie um site em disqus.com, coloque o "shortname" abaixo e hospede o site num endereço próprio.
+const DISQUS_SHORTNAME='';
+const SITE_URL=''; // ex.: https://acordex.com.br
+if(DISQUS_SHORTNAME&&SITE_URL&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.includes('claudeusercontent')){
+  document.getElementById('cempty').hidden=true;
+  window.disqus_config=function(){this.page.url=SITE_URL;this.page.identifier='acordex-comunidade';this.language='pt_BR'};
+  const d=document.createElement('script');d.src='https://'+DISQUS_SHORTNAME+'.disqus.com/embed.js';d.setAttribute('data-timestamp',+new Date());document.body.appendChild(d);
+}
+}
+</script>
+
+<footer>
+  <img src="a/logo.png" alt="Acordex">
+  <div class="soon2">Em breve para PC e dispositivos móveis</div>
+  <div class="tag">O ritmo está em suas mãos</div>
+  <p style="margin:0"><a href="https://www.instagram.com/_eric_cipriano_">Instagram</a> · <a href="https://youtube.com/@eric_cipriano">YouTube</a></p>
+  <small>© 2026 Acordex. Feito na Unity, nota por nota.</small>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+// ===== Configuração (edite aqui) =====
+const META = 10000;          // meta em reais
+const ARRECADADO = 0;        // valor arrecadado até agora (atualize manualmente)
+const FORM_ENDPOINT = '';    // endereço de um serviço de formulário (ex.: Formspree) para guardar os e-mails
+const EMAIL_CONTATO = 'eric_cipriano@outlook.com';
+// =====================================
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR', {maximumFractionDigits: 0});
+const pct = Math.min(100, ARRECADADO / META * 100);
+document.getElementById('raised').textContent = brl(ARRECADADO);
+document.getElementById('pct').textContent = (pct < 10 && pct > 0 ? pct.toFixed(1) : Math.round(pct)) + '%';
+document.getElementById('bar').setAttribute('aria-valuenow', ARRECADADO);
+requestAnimationFrame(() => document.getElementById('fill').style.width = Math.max(pct, 0) + '%');
+const code = document.getElementById('pixcode').value.trim();
+try {
+  const q = qrcode(0, 'M'); q.addData(code); q.make();
+  document.getElementById('qr').innerHTML = q.createSvgTag({cellSize: 4, margin: 2, scalable: true});
+} catch (e) { document.getElementById('qr').textContent = 'Use o código abaixo'; }
+const copyBtn = document.getElementById('copy');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(code); copyBtn.textContent = 'Copiado!'; }
+  catch (e) { const t = document.getElementById('pixcode'); t.focus(); t.select(); copyBtn.textContent = 'Selecionado: copie com Ctrl+C'; }
+  setTimeout(() => copyBtn.textContent = 'Copiar código Pix', 2500);
+});
+const form = document.getElementById('mail'), input = document.getElementById('email'), msg = document.getElementById('msg');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = input.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = 'Digite um e-mail válido.'; input.focus(); return; }
+  if (FORM_ENDPOINT) {
+    msg.textContent = 'Enviando...';
+    try {
+      const r = await fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Accept': 'application/json', 'Content-Type': 'application/json'}, body: JSON.stringify({email: v})});
+      if (!r.ok) throw 0;
+      msg.textContent = 'Pronto! Você vai ser avisado do lançamento.'; form.reset();
+    } catch (err) { msg.textContent = 'Não deu para enviar agora. Tente de novo mais tarde.'; }
+  } else {
+    const a = document.createElement('a');
+    a.href = 'mailto:' + EMAIL_CONTATO + '?subject=' + encodeURIComponent('Me avise do lançamento do Acordex') + '&body=' + encodeURIComponent('Quero ser avisado no e-mail: ' + v);
+    a.click();
+    msg.textContent = 'Se o seu app de e-mail não abriu, mande um e-mail para ' + EMAIL_CONTATO + ' com o assunto "Me avise".';
+  }
+});
+}
+</script>
+<script>
+{
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+const over=document.getElementById('over'),ovt=document.getElementById('ovt'),ovs=document.getElementById('ovs'),go=document.getElementById('go'),pianoEl=document.getElementById('piano');
+const NOTES=[['C','Dó','a',261.63],['D','Ré','s',293.66],['E','Mi','d',329.63],['F','Fá','f',349.23],['G','Sol','g',392.0],['A','Lá','h',440.0],['B','Si','j',493.88]];
+const BLACK=[['C#','w',277.18,0],['D#','e',311.13,1],['F#','t',369.99,3],['G#','y',415.3,4],['A#','u',466.16,5]];
+const load=src=>{const i=new Image();i.src=src;return i};
+const IMG={arena:load('a/arena.jpg'),idle:load('a/player.png'),atk:load('a/playeratk.png'),notes:load('a/notes.png')};
+NOTES.forEach(([L])=>{IMG['w'+L]=load(`a/cif_${L}_w.png`);IMG['d'+L]=load(`a/cif_${L}_d.png`)});
+const keys={};
+pianoEl.innerHTML=NOTES.map(([L,pt,k])=>`<button type="button" data-n="${L}" aria-label="${pt}">${L}<small>${pt}</small></button>`).join('')+BLACK.map(([L,k,f,i])=>`<button type="button" class="blk" data-n="${L}" aria-label="${L}" style="left:calc(6px + (100% - 12px) * ${(i+1)/7} - 4.5%)"></button>`).join('');
+pianoEl.querySelectorAll('button').forEach(b=>{keys[b.dataset.n]=b;b.addEventListener('pointerdown',e=>{e.preventDefault();press(b.dataset.n)})});
+let ac=null;
+function tone(f){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;o.connect(g);o2.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.start(t);o2.start(t);o.stop(t+1);o2.stop(t+1)}catch(e){}}
+function boom(){try{ac=ac||new AudioContext();const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.25,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;n.buffer=b;const g=ac.createGain();g.gain.value=.25;n.connect(g);g.connect(ac.destination);n.start(t)}catch(e){}}
+let best=0;try{best=+localStorage.getItem('acordex-best')||0}catch(e){}
+const S={on:false,enemies:[],shots:[],parts:[],score:0,hearts:3,next:0,t:0,atk:0,shake:0,msg:'',msgT:0};
+const C={x:260,y:270};
+function freq(n){const w=NOTES.find(x=>x[0]===n);if(w)return w[3];const b=BLACK.find(x=>x[0]===n);return b?b[2]:440}
+function press(n){
+  tone(freq(n));const b=keys[n];if(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on','bad'),160)}
+  if(!S.on)return;
+  const live=S.enemies.filter(e=>!e.dead&&!e.targeted&&e.L===n).sort((a,b)=>a.r-b.r);
+  if(live.length){const e=live[0];e.targeted=true;S.shots.push({e,t:0,k:Math.floor(Math.random()*8)});S.atk=.55}
+  else{S.shake=.25;S.msg='Ops!';S.msgT=.6;if(b)b.classList.add('bad')}
+}
+addEventListener('keydown',e=>{if(e.repeat||e.target.closest('input,textarea'))return;const k=e.key.toLowerCase();const w=NOTES.find(x=>x[2]===k);const bl=BLACK.find(x=>x[1]===k);if(w||bl){if(!S.on&&!over.hidden&&document.activeElement!==go)return;press(w?w[0]:bl[0])}});
+function midi(){if(!navigator.requestMIDIAccess)return;navigator.requestMIDIAccess().then(m=>{const hook=i=>i.onmidimessage=ev=>{const[s,d,v]=ev.data;if((s&240)===144&&v>0){const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];press(names[d%12])}};m.inputs.forEach(hook);m.onstatechange=()=>m.inputs.forEach(hook);if(m.inputs.size)document.getElementById('hint').textContent='Teclado MIDI conectado: toque nele!'}).catch(()=>{})}
+function start(){Object.assign(S,{on:true,enemies:[],shots:[],parts:[],score:0,hearts:3,next:.4,t:0});over.hidden=true;tone(523.25);midi()}
+go.addEventListener('click',start);
+function spawn(){const ang=Math.random()*Math.PI*2,r=Math.min(250/Math.max(Math.abs(Math.cos(ang)),.01),240/Math.max(Math.abs(Math.sin(ang)*.85),.01),300);const L=NOTES[Math.floor(Math.random()*7)][0];S.enemies.push({L,ang,r,age:0,dead:false,dt:0,targeted:false})}
+function end(){S.on=false;if(S.score>best){best=S.score;try{localStorage.setItem('acordex-best',best)}catch(e){}}ovt.textContent='Fim de jogo!';ovs.textContent=`Você derrotou ${S.score} Cifrit${S.score===1?'':'s'}. Recorde: ${best}.`;go.textContent='▶ Jogar de novo';over.hidden=false}
+let last=performance.now();
+function step(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;S.t+=dt;
+  if(S.on){
+    S.next-=dt;const alive=S.enemies.filter(e=>!e.dead).length;
+    if(S.next<=0&&alive<3){spawn();S.next=Math.max(.9,1.9-S.score*.04)}
+    const sp=26+Math.min(30,S.score*1.2);
+    for(const e of S.enemies){e.age+=dt;if(e.dead){e.dt+=dt;continue}e.r-=sp*dt;if(e.r<46){e.dead=true;e.dt=0;e.hurt=true;S.hearts--;S.shake=.4;boom();if(S.hearts<=0)end()}}
+    S.enemies=S.enemies.filter(e=>!(e.dead&&e.dt>.6));
+    for(const s of S.shots){s.t+=dt*3.2;if(s.t>=1&&!s.e.dead){s.e.dead=true;s.e.dt=0;S.score++;boom();for(let i=0;i<14;i++){const a=Math.random()*6.28,v=60+Math.random()*120;S.parts.push({x:pos(s.e).x,y:pos(s.e).y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.6})}}}
+    S.shots=S.shots.filter(s=>s.t<1);
+  }
+  for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt}S.parts=S.parts.filter(p=>p.l>0);
+  S.atk=Math.max(0,S.atk-dt);S.shake=Math.max(0,S.shake-dt);S.msgT=Math.max(0,S.msgT-dt);
+  draw();requestAnimationFrame(step);
+}
+function pos(e){return{x:C.x+Math.cos(e.ang)*e.r,y:C.y+Math.sin(e.ang)*e.r*.85}}
+function frame(img,i,n,x,y,w,h,flip){if(!img.complete||!img.naturalWidth)return;const fw=img.naturalWidth/n;ctx.save();if(flip){ctx.translate(x+w/2,0);ctx.scale(-1,1);ctx.translate(-(x+w/2),0)}ctx.drawImage(img,Math.floor(i)%n*fw,0,fw,img.naturalHeight,Math.round(x),Math.round(y),w,h);ctx.restore()}
+function heart(x,y,full){const m=['.##.##.','#######','#######','.#####.','..###..','...#...'];ctx.fillStyle=full?'#ff3d6a':'#3a2350';m.forEach((r,j)=>[...r].forEach((c,i)=>c==='#'&&ctx.fillRect(x+i*4,y+j*4,4,4)))}
+function label(t,x,y){ctx.font='18px Pix, monospace';const w=ctx.measureText(t).width+12;ctx.fillStyle='#120826';ctx.fillRect(x-w/2,y-14,w,22);ctx.strokeStyle='#ffc53a';ctx.lineWidth=2;ctx.strokeRect(x-w/2,y-14,w,22);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y-2)}
+function draw(){
+  const sx=S.shake?(Math.random()-.5)*10:0,sy=S.shake?(Math.random()-.5)*10:0;
+  ctx.setTransform(1,0,0,1,sx,sy);
+  if(IMG.arena.complete)ctx.drawImage(IMG.arena,0,0,520,520);else{ctx.fillStyle='#4a8c46';ctx.fillRect(0,0,520,520)}
+  ctx.fillStyle='rgba(20,8,40,.18)';ctx.fillRect(0,0,520,520);
+  const order=[...S.enemies].sort((a,b)=>pos(a).y-pos(b).y);
+  for(const e of order){const p=pos(e),flip=Math.cos(e.ang)>0;
+    if(e.dead)frame(IMG['d'+e.L],e.dt*16,10,p.x-48,p.y-60,96,96,flip);
+    else{frame(IMG['w'+e.L],e.age*10,8,p.x-48,p.y-60,96,96,flip);const nm=NOTES.find(n=>n[0]===e.L);label(`${e.L} ${nm[1]}`,p.x,p.y-66)}}
+  const pimg=S.atk>0?IMG.atk:IMG.idle,pn=S.atk>0?9:12,pi=S.atk>0?(1-S.atk/.55)*9:S.t*10;
+  frame(pimg,pi,pn,C.x-60,C.y-80,120,120);
+  for(const s of S.shots){const p=pos(s.e),x=C.x+(p.x-C.x)*s.t,y=C.y-30+(p.y-30-C.y+30)*s.t-Math.sin(s.t*Math.PI)*50;frame(IMG.notes,s.k,8,x-20,y-20,40,40)}
+  for(const p of S.parts){ctx.fillStyle=p.l>.3?'#ffe08a':'#ff8ad8';ctx.fillRect(p.x,p.y,6,6)}
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.font='22px Pix, monospace';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle='#000';ctx.fillText(`Pontos ${S.score}`,16,16);ctx.fillStyle='#fff';ctx.fillText(`Pontos ${S.score}`,14,14);
+  ctx.font='14px Pix, monospace';ctx.fillStyle='#ffe08a';ctx.fillText(`Recorde ${best}`,14,42);
+  for(let i=0;i<3;i++)heart(420+i*32,16,i<S.hearts);
+  if(S.msgT>0){ctx.font='26px Pix, monospace';ctx.textAlign='center';ctx.fillStyle='#ff7aa0';ctx.fillText(S.msg,C.x,C.y-130)}
+}
+requestAnimationFrame(step);
+}
+</script>
+<script>
+{
+const E=[
+ {c:'Vegetação',n:'Planta Clave de Sol',i:'plant_clave',w:112,h:152,f:10,s:1.3,d:'Uma trepadeira que cresce em forma de clave de sol. Floresce quando ouve uma melodia afinada.',t:['Jardins','Rara']},
+ {c:'Vegetação',n:'Planta Colcheia',i:'plant_colcheia',w:112,h:152,f:10,s:1.3,d:'Duas hastes unidas como uma colcheia. Balança no ritmo da música do reino.',t:['Campos']},
+ {c:'Vegetação',n:'Flor Trompete',i:'plant_trompete',w:128,h:160,f:10,s:1.2,d:'Suas flores douradas sopram notinhas ao vento, como pequenos trompetes.',t:['Campos','Canta']},
+ {c:'Vegetação',n:'Árvore Lira',i:'tree_lira',w:240,h:312,f:10,s:.62,d:'O tronco forma uma lira com cordas de verdade. Dizem que o vento toca nela ao entardecer.',t:['Bosques']},
+ {c:'Vegetação',n:'Árvore das Notas',i:'tree_notas',w:240,h:312,f:10,s:.62,d:'Uma pauta enrolada na copa e notas penduradas nos galhos, como frutos.',t:['Bosques']},
+ {c:'Vegetação',n:'Árvore Órgão',i:'tree_orgao',w:240,h:312,f:10,s:.62,d:'Tubos de órgão cobertos de folhas. Ressoa grave quando a terra treme.',t:['Ruínas','Rara']},
+ {c:'Fauna',n:'Notebird',i:'notebird',w:12,h:10,f:3,s:12,dur:.45,d:'Passarinhos em forma de nota musical que voam em bando pelo céu de Acordex.',t:['Céu','Bando']},
+ {c:'Fauna',n:'Guitarfly',i:'guitarfly',w:21,h:20,f:3,s:8,dur:.35,d:'Borboletas com asas no formato das bordas de um violão. Adoram os jardins floridos.',t:['Jardins']},
+ {c:'Fauna',n:'Chofrog',i:'chofrog',w:34,h:34,f:2,s:6,dur:.9,d:'Sapos cantores que vivem perto do rio. Cantam canções e esperam alguém acompanhar com acordes.',t:['Rios','Canta']},
+ {c:'Fauna',n:'Fishchord',i:'fish',w:26,h:20,f:2,s:8,dur:.6,d:'Peixes musicais coloridos que nadam em cardume pelos lagos do reino.',t:['Lagos','Cardume']},
+ {c:'Fauna',n:'Baiachord',i:'baiachord',w:30,h:28,f:6,s:6,dur:1.4,d:'Um baiacu tranquilo que infla de susto quando algo desafina por perto.',t:['Lagos','Assustado']},
+ {c:'Fauna',n:'Harpapeixe',i:'harpa',w:30,h:24,f:2,s:7,dur:.6,d:'Um peixe em forma de harpa. Suas barbatanas são cordas que vibram na água.',t:['Lagos','Raro']},
+];
+const g=document.getElementById('grim'),cover=document.getElementById('cover'),pl=document.getElementById('pl'),pr=document.getElementById('pr'),pos=document.getElementById('gpos'),bp=document.getElementById('gprev'),bn=document.getElementById('gnext');
+const LAST=E.length+1; // 0 = capa fechada, 1..12 = páginas, 13 = fim (aberto)
+let k=0,busy=false;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const left=(e,i)=>`<span class="cat">${e.c}</span><div class="stage"><i class="spr" role="img" aria-label="${esc(e.n)}" style="--img:url(a/${e.i}.png);--w:${e.w};--h:${e.h};--n:${e.f};--s:${e.s};--d:${e.dur||1.4}s"></i></div><span class="num">${i*2+1}</span>`;
+const right=(e,i)=>`<span class="cat">Grimório • ${e.c}</span><h3>${esc(e.n)}</h3><div class="tags">${e.t.map(x=>`<i>${esc(x)}</i>`).join('')}</div><p>${esc(e.d)}</p><span class="stamp">Descoberto!</span><span class="num">${i*2+2}</span>`;
+const endL=`<span class="cat">Grimório</span><h3>Ainda há muito mais…</h3><p>Bosses, inimigos, escalas, acordes e criaturas raras esperam por você nas ilhas de Acordex.</p><div class="locked"><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i><i>?</i></div><span class="num">25</span>`;
+const endR=`<span class="cat">Continua…</span><h3>Complete o Grimório</h3><p>Cada criatura que você encontrar e cada receita que você ganhar ficam guardadas aqui, para sempre.</p><p style="font:18px Pix,monospace;color:#8a1e14;margin-top:10px">Em breve para PC e dispositivos móveis</p><span class="num">26</span>`;
+const narrow=()=>matchMedia('(max-width:720px)').matches;
+function render(){
+  if(k>=1&&k<=E.length){const i=k-1,e=E[i];pl.innerHTML=left(e,i);pr.innerHTML=right(e,i);fit(e)}
+  else if(k===LAST){pl.innerHTML=endL;pr.innerHTML=endR}
+  pos.textContent=k===0?'Capa':k===LAST?'Fim':`${k} / ${E.length}`;
+  bp.disabled=k===0;bn.disabled=k===LAST;
+}
+function fit(e){const st=pl.querySelector('.stage'),sp=st&&st.querySelector('.spr');if(!sp)return;const w=st.clientWidth*.8,h=st.clientHeight*.82;if(!w||!h)return;sp.style.setProperty('--s',Math.min(e.s,w/e.w,h/e.h).toFixed(3))}
+function setOpen(o){g.classList.toggle('open',o);cover.setAttribute('aria-label',o?'Grimório aberto':'Abrir o Grimório')}
+function go(n){
+  n=Math.max(0,Math.min(LAST,n));if(n===k)return;if(busy&&k!==0&&n!==0){g.querySelectorAll('.turn').forEach(t=>t.remove());busy=false}if(busy)return;
+  if(n===0){busy=true;k=0;setOpen(false);render();setTimeout(()=>busy=false,900);return}
+  if(k===0){busy=true;k=n;render();setOpen(true);setTimeout(()=>busy=false,900);return}
+  busy=true;const dir=n>k?'next':'prev';
+  const tr=document.createElement('div');tr.className='turn '+dir;
+  tr.innerHTML=`<div class="face page ${dir==='next'?'r':'l'}">${dir==='next'?pr.innerHTML:pl.innerHTML}</div><div class="back page"></div>`;
+  g.appendChild(tr);k=n;setTimeout(render,150);
+  const done=()=>{tr.remove();busy=false};tr.addEventListener('animationend',done,{once:true});setTimeout(done,950);
+}
+cover.addEventListener('click',()=>go(1));
+bn.addEventListener('click',()=>go(k+1));
+bp.addEventListener('click',()=>go(k-1));
+g.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go+1)));
+let x0=null;
+g.addEventListener('pointerdown',e=>{x0=e.clientX});
+g.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(dx<-40)go(k+1);else if(dx>40)go(k-1)});
+g.addEventListener('pointercancel',()=>x0=null);
+addEventListener('keydown',e=>{const r=g.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(k+1);if(e.key==='ArrowLeft')go(k-1)});
+addEventListener('resize',()=>{if(k>0)render()});
+render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
